@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add/Remove Items</title>
+</head>
+<body>
+    
+<input id="item" placeholder=" add items">
+<button id="add">Add</button>
+<ul id="list"></ul>
+
+<script>
+const input = document.getElementById('item');
+const addButton = document.getElementById('add');
+const list = document.getElementById('list');
+
+
+addButton.addEventListener('click', function () {
+  const text = input.value.trim();   
+  if (text === '') {
+    return; 
+  }
+
+  
+  const li = document.createElement('li');
+  li.textContent = text;  
+
+  
+  const delButton = document.createElement('button');
+  delButton.textContent = 'Delete';
+
+  
+  delButton.addEventListener('click', function () {
+    list.removeChild(li);
+  });
+
+  
+  li.appendChild(delButton);
+  list.appendChild(li);
+
+ 
+  input.value = '';
+});
+
+    </script>
+</body>
+</html>

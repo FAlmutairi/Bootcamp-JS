@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dynamic Form Validation</title>
+</head>
+<body>
+   
+    <form id="form">
+        <input type="text" id="name" placeholder="Name"><br>
+        <input type="email" id="email" placeholder="Email"><br>
+        <input type="tel" id="phone" placeholder="Phone"><br>
+        <button type="submit">Submit</button>
+        <p id="Error"></p>
+    </form>
+
+    <script>
+    document.getElementById('form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const phone = document.getElementById('phone').value;
+      const error = document.getElementById('Error');
+
+      if (!name || !email || !phone) {
+        error.innerText = 'Please fill in all fields.';
+      } else {
+        error.innerText = '';
+      }
+    });
+    
+    </script>
+</body>
+</html>

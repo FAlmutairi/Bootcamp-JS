@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Filter List</title>
+</head>
+<body>
+ 
+  <input type="text" id="search" placeholder="Search">
+  <ul id="listOfName">
+    <li>Feras</li>
+    <li>Ali</li>
+    <li>Mohammed</li>
+  </ul>
+
+
+  <script>
+    const searchInput = document.getElementById('search');
+    const items = document.querySelectorAll('#listOfName li');
+
+    function filter() {
+      const q = searchInput.value.toLowerCase();
+      for (const li of items) {
+        const txt = li.textContent.toLowerCase();
+        li.style.display = txt.includes(q) ? '' : 'none';
+      }
+    }
+
+  
+    searchInput.addEventListener('input', filter);
+    filter();
+  </script>
+</body>
+</html>

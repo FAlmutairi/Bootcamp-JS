@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>FAQ Toggle</title>
+  <style>
+    .answer { display: none; }
+    .answer.show { display: block; } /* نعرض الإجابة عند وجود الكلاس */
+    .question { cursor: pointer; font-weight: bold; }
+  </style>
+</head>
+<body>
+
+  <div class="faq">
+    <div class="question">What is JavaScript?</div>
+    <div class="answer">JavaScript is a programming language used for web development.</div>
+
+    <div class="question">What is DOM?</div>
+    <div class="answer">DOM stands for Document Object Model.</div>
+  </div>
+
+  <script>
+    document.querySelectorAll('.question').forEach(function(q){
+      q.addEventListener('click', function(){
+        var ans = q.nextElementSibling;
+        ans.classList.toggle('show'); 
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Live Character Counter</title>
+</head>
+<body>
+  
+    <textarea id="textArea" maxlength="100" rows="5" cols="30"></textarea>
+    <p>Remaining characters: <span id="charCount">100</span></p>
+
+  <script>
+    var ta = document.getElementById('textArea');
+    var count = document.getElementById('charCount');
+    var max = ta.maxLength > 0 ? ta.maxLength : 100;
+
+    function update() {
+      var left = max - ta.value.length;
+      if (left < 0) left = 0;
+      count.textContent = left;
+    }
+
+    ta.addEventListener('input', update);
+    update();
+  </script>
+
+</body>
+</html>
